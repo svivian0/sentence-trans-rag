@@ -25,7 +25,7 @@ def search(question, top_k=2):#top_k take the most similar documents (2 is the n
     #compute cosine similarity 
     similarities = doc_embeddings @ question_embedding
 
-    indicies = np.argsort(similarities)[::-1][:top_k] #::-1 reverses the order of the array, so we get the most similar documents first
+    indices = np.argsort(similarities)[::-1][:top_k] #::-1 reverses the order of the array, so we get the most similar documents first
     
     #return of docs
     return [
@@ -43,3 +43,13 @@ results = search(question) #create a list of the most similar documents to the q
 for result in results: # loop through the results and print the document and its similarity score
     print(f"Document: {result['document']}")
     print(f"Similarity: {result['similarity']:.4f}") #the :.4f formats the similarity score to 4 decimal places
+
+## create context - NEED A CONECTION TO LLM
+#context = "\n".join(
+#    result["document"] for result in results
+#)
+
+#prompt=f""" you are a comporative assistant, you may answer **only** based on the context provided. 
+#If the answer is not there, you notify the user that the answer is not in the context. Context:{context} Question: {question}"""
+
+#print(prompt)
