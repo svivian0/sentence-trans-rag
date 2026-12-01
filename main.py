@@ -10,3 +10,6 @@ docs = [
     "A fast, dark-colored fox leaps over a sleepy canine.",
     "The time to ask a refund is 7 days."
 ]
+
+#vectorize the documents
+doc_embeddings = model.encode(docs, normalize_embeddings=True)
