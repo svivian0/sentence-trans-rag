@@ -14,7 +14,7 @@ docs = [
 #vectorize the documents
 doc_embeddings = model.encode(docs, normalize_embeddings=True)
 
-def search(question, top_k=2):
+def search(question, top_k=2):#top_k take the most similar documents (2 is the number of documents to return)
 
     #vectorize the question
     question_embedding = model.encode(
@@ -22,5 +22,9 @@ def search(question, top_k=2):
         normalize_embeddings=True
         )
 
+    #compute cosine similarity 
+    similarities = doc_embeddings @ question_embedding
+
+    indices = np.argsort(similarities)[::-1][:top_k] #::-1 reverses the order of the array, so we get the most similar documents first
     
     
