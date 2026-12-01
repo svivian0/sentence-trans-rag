@@ -36,3 +36,10 @@ def search(question, top_k=2):#top_k take the most similar documents (2 is the n
 
         for i in indices
     ]
+
+question = input("Enter your question: ")
+results = search(question) #create a list of the most similar documents to the question
+
+for result in results: # loop through the results and print the document and its similarity score
+    print(f"Document: {result['document']}")
+    print(f"Similarity: {result['similarity']:.4f}") #the :.4f formats the similarity score to 4 decimal places
