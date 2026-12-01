@@ -4,3 +4,9 @@ from sentence_transformers import SentenceTransformer
 #define model
 model = SentenceTransformer('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2')
 
+#creating a ficitional dataset of documents
+docs = [
+    "The quick brown fox jumps over the lazy dog.",
+    "A fast, dark-colored fox leaps over a sleepy canine.",
+    "The time to ask a refund is 7 days."
+]
