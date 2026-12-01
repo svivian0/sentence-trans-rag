@@ -15,11 +15,12 @@ docs = [
 doc_embeddings = model.encode(docs, normalize_embeddings=True)
 
 def search(question, top_k=2):
-    
+
     #vectorize the question
     question_embedding = model.encode(
         question, 
         normalize_embeddings=True
         )
 
+    
     
