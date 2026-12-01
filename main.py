@@ -25,6 +25,14 @@ def search(question, top_k=2):#top_k take the most similar documents (2 is the n
     #compute cosine similarity 
     similarities = doc_embeddings @ question_embedding
 
-    indices = np.argsort(similarities)[::-1][:top_k] #::-1 reverses the order of the array, so we get the most similar documents first
+    indicies = np.argsort(similarities)[::-1][:top_k] #::-1 reverses the order of the array, so we get the most similar documents first
     
-    
+    #return of docs
+    return [
+        {
+            "document":docs[i],
+            "similarity":float(similarities[i])
+        }
+
+        for i in indices
+    ]
